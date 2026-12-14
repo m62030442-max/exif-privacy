@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The page may load its own files and Google Fonts, and may not contact any server from code. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>ماذا تقول صورتك عنك؟</title>
+  <meta name="description" content="Reveal and wipe the hidden metadata in your photos (GPS location, device, time), right in your browser. The photo never leaves your device.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#050b14">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%23071326%22 stroke=%22%2345c4ff%22 stroke-width=%222%22/%3E%3Ccircle cx=%2219%22 cy=%2213%22 r=%224%22 fill=%22%23ff4d6a%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="pin-label" id="pinLabel" aria-hidden="true">
+    <span id="pinTitle"></span>
+    <b dir="ltr" id="pinCoords"></b>
+  </div>
+
+  <div class="ui">
+    <header class="top">
+      <span class="brand" dir="ltr">Data Privacy</span>
+      <button class="lang" id="langBtn" type="button"></button>
+    </header>
+
+    <main class="panel">
+      <h1 class="title" id="title"></h1>
+      <p class="sub" data-i18n="sub"></p>
+
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="image/*,.heic,.heif" hidden>
+        <span class="drop-main" data-i18n="drop"></span>
+        <span class="drop-or"><span data-i18n="dropOr"></span> <u data-i18n="pick"></u></span>
+        <span class="drop-formats" data-i18n="formats"></span>
+      </label>
+      <button type="button" class="link" id="sampleBtn" data-i18n="sample"></button>
+      <p class="error" id="error" role="alert"></p>
+
+      <section class="results" id="results" aria-live="polite" hidden>
+        <div class="head">
+          <img id="preview" alt="">
+          <div>
+            <p class="verdict" id="verdict"></p>
+            <p class="count" id="count"></p>
+          </div>
+        </div>
+
+        <dl class="facts" id="facts"></dl>
+
+        <div class="actions">
+          <button type="button" class="go" id="cleanBtn" data-i18n="clean"></button>
+          <a class="go ghost" id="downloadBtn" hidden data-i18n="download"></a>
+          <button type="button" class="link" id="againBtn" data-i18n="another"></button>
+        </div>
+
+        <div class="compare" id="compare" hidden>
+          <div><span data-i18n="before"></span><strong id="cBefore"></strong><small id="cBeforeSize" dir="ltr"></small></div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div><span data-i18n="after"></span><strong id="cAfter"></strong><small id="cAfterSize" dir="ltr"></small></div>
+          <p class="method" id="method"></p>
+        </div>
+
+        <div class="proof">
+          <span class="proof-label" data-i18n="proofLabel"></span>
+          <code dir="ltr" data-i18n="proofValue"></code>
+          <span class="proof-hint" data-i18n="proofHint"></span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span data-i18n="footer"></span>
+      <a href="https://www.cipa.jp/std/documents/e/DC-008-Translation-2019-E.pdf" target="_blank" rel="noopener">Exif 2.32</a>
+      <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>
+      <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>
+      <a href="https://gsap.com" target="_blank" rel="noopener">GSAP</a>
+    </footer>
+  </div>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
